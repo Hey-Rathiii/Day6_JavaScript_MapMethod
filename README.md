@@ -1,5 +1,6 @@
 # Day6_JavaScript_MapMethod
-# JavaScript map() Mini Projects
+
+map() Mini Projects
 
 This repository contains my practice work on JavaScript map() method.
 
