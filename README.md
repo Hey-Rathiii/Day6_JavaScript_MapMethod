@@ -1,0 +1,1 @@
+# Day6_JavaScript_MapMethod
