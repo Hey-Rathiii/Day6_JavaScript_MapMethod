@@ -1,0 +1,64 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Temperature Converter</title>
+</head>
+
+<body>
+
+    <h2>Temperature Converter (Celsius to Fahrenheit)</h2>
+
+    <input id="tempInput" placeholder="Enter Celsius values (e.g. 0,10,20)">
+    <br>
+    <br>
+
+    <button onclick="convertTemp()">Convert</button>
+
+    <p id="original"></p>
+    <p id="updated"></p>
+
+    <script>
+
+        function convertTemp()
+        {
+            try {
+
+                let input = document.getElementById("tempInput").value;
+
+                if(input === "")
+                {
+                    throw "Please enter temperature values";
+                }
+
+                // Convert input to array
+                let celsius = input.split(",").map(function(t){
+                    return Number(t);
+                });
+
+                // Convert to Fahrenheit using map()
+                let fahrenheit = celsius.map(function(c){
+                    return (c * 9/5) + 32;
+                });
+
+                document.getElementById("original").innerText =
+                "Celsius: " + celsius.join(", ");
+
+                document.getElementById("updated").innerText =
+                "Fahrenheit: " + fahrenheit.join(", ");
+
+            }
+            catch(error)
+            {
+                alert(error);
+            }
+        }
+
+    </script>
+
+</body>
+</html>

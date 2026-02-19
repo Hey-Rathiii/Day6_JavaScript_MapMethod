@@ -1,0 +1,62 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Name Formatter</title>
+</head>
+
+<body>
+
+    <h2>Name Formatter App</h2>
+
+    <input id="nameInput" placeholder="Enter names (e.g. rahul,neha,amit)">
+    <br>
+    <br>
+
+    <button onclick="formatNames()">Format Names</button>
+
+    <p id="original"></p>
+    <p id="updated"></p>
+
+    <script>
+
+        function formatNames()
+        {
+            try {
+
+                let input = document.getElementById("nameInput").value;
+
+                if(input === "")
+                {
+                    throw "Please enter names";
+                }
+
+                // Convert input to array
+                let names = input.split(",");
+
+                // Convert to uppercase using map()
+                let upperNames = names.map(function(n){
+                    return n.trim().toUpperCase();
+                });
+
+                document.getElementById("original").innerText =
+                "Original Names: " + names.join(", ");
+
+                document.getElementById("updated").innerText =
+                "Uppercase Names: " + upperNames.join(", ");
+
+            }
+            catch(error)
+            {
+                alert(error);
+            }
+        }
+
+    </script>
+
+</body>
+</html>

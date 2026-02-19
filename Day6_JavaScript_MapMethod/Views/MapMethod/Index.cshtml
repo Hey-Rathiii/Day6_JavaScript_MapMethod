@@ -1,0 +1,64 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Marks Booster App</title>
+</head>
+
+<body>
+
+    <h2>Marks Booster App</h2>
+
+    <input id="marksInput" placeholder="Enter marks (e.g. 40,50,60)">
+    <br>
+    <br>
+
+    <button onclick="boostMarks()">Boost Marks</button>
+
+    <p id="original"></p>
+    <p id="updated"></p>
+
+    <script>
+
+        function boostMarks()
+        {
+            try {
+
+                let input = document.getElementById("marksInput").value;
+
+                if(input === "")
+                {
+                    throw "Please enter marks";
+                }
+
+                // Convert input string into array
+                let marks = input.split(",").map(function(m){
+                    return Number(m);
+                });
+
+                // Add bonus using map()
+                let boosted = marks.map(function(x){
+                    return x + 5;
+                });
+
+                document.getElementById("original").innerText =
+                "Original Marks: " + marks.join(", ");
+
+                document.getElementById("updated").innerText =
+                "Boosted Marks: " + boosted.join(", ");
+
+            }
+            catch(error)
+            {
+                alert(error);
+            }
+        }
+
+    </script>
+
+</body>
+</html>

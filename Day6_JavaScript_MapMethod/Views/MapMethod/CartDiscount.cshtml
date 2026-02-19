@@ -1,0 +1,64 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Shopping Cart Discount</title>
+</head>
+
+<body>
+
+    <h2>Shopping Cart Discount App</h2>
+
+    <input id="cartInput" placeholder="Enter prices (e.g. 500,800,1200)">
+    <br>
+    <br>
+
+    <button onclick="applyDiscount()">Apply 10% Discount</button>
+
+    <p id="original"></p>
+    <p id="updated"></p>
+
+    <script>
+
+        function applyDiscount()
+        {
+            try {
+
+                let input = document.getElementById("cartInput").value;
+
+                if(input === "")
+                {
+                    throw "Please enter cart prices";
+                }
+
+                // Convert input to array
+                let cart = input.split(",").map(function(c){
+                    return Number(c);
+                });
+
+                // Apply 10% discount using map()
+                let discounted = cart.map(function(x){
+                    return x - (x * 10 / 100);
+                });
+
+                document.getElementById("original").innerText =
+                "Original Prices: " + cart.join(", ");
+
+                document.getElementById("updated").innerText =
+                "Discounted Prices: " + discounted.join(", ");
+
+            }
+            catch(error)
+            {
+                alert(error);
+            }
+        }
+
+    </script>
+
+</body>
+</html>

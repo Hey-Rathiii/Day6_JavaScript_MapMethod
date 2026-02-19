@@ -1,0 +1,64 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Price Calculator</title>
+</head>
+
+<body>
+
+    <h2>Price Calculator (Add 18% GST)</h2>
+
+    <input id="priceInput" placeholder="Enter prices (e.g. 100,200,300)">
+    <br>
+    <br>
+
+    <button onclick="addGST()">Add GST</button>
+
+    <p id="original"></p>
+    <p id="updated"></p>
+
+    <script>
+
+        function addGST()
+        {
+            try {
+
+                let input = document.getElementById("priceInput").value;
+
+                if(input === "")
+                {
+                    throw "Please enter product prices";
+                }
+
+                // Convert input to array
+                let prices = input.split(",").map(function(p){
+                    return Number(p);
+                });
+
+                // Add GST using map()
+                let gstPrices = prices.map(function(x){
+                    return x + (x * 18 / 100);
+                });
+
+                document.getElementById("original").innerText =
+                "Original Prices: " + prices.join(", ");
+
+                document.getElementById("updated").innerText =
+                "Prices with GST: " + gstPrices.join(", ");
+
+            }
+            catch(error)
+            {
+                alert(error);
+            }
+        }
+
+    </script>
+
+</body>
+</html>
